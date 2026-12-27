@@ -25,6 +25,6 @@ direct_dependencies:
 - idf
 - m5stack/m5gfx
 - m5stack/m5unified
-manifest_hash: d30e1717332ccd59e9fae410ab729e2a9c1b4bef4287bc8cbadbca2073c94543
+manifest_hash: 06dd6af600427d3a9d86b951cb8001cb0b2af18274ce5fefcfd9ca97c1b86d5f
 target: esp32
 version: 2.0.0

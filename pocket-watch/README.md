@@ -24,7 +24,7 @@ A mechanical hunter-case pocket watch demo rendered using **standard ShapoGFX 3D
 
 ## Hardware Measurements / 実機計測値
 
-Measured on M5Stack hardware built with ESP-IDF 5.5.4 and standard 3D configuration (`SHADER=0`, `DEPTH_MAP=0`, `DEPTH_OUTPUT=0`, `TEXTURE=1`) prior to the minor review fixes (click-settle clamp, `cam` validation, narrow-screen HUD, and `Powered by` lid engraving; latest rebuild sizes: Core2 627,648 B, CoreS3 663,968 B, CoreP4X 726,672 B):
+Measured on M5Stack hardware built with ESP-IDF 5.5.4 and standard 3D configuration (`SHADER=0`, `DEPTH_MAP=0`, `DEPTH_OUTPUT=0`, `TEXTURE=1`) prior to the minor review fixes (click-settle clamp, `cam` validation, narrow-screen HUD, and `Powered by` lid engraving; latest rebuild sizes with ShapoGFX v1.34.0: Core2 627,648 B, CoreS3 663,984 B, CoreP4X 726,672 B):
 
 - **Average FPS**: 60 s unthrottled full 5-view auto-tour (`N=11` steady-state 5 s log windows; the initial partial window is excluded).
 - **Zero-drop check**: Separate 18 s per-frame UART `stats` runs (covering the first two views; throttled to ~half speed by serial logging) recorded `0` dropped triangles and `0` dropped spans across all **984 / 984** drawn frames.
