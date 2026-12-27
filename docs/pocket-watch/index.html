@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mechanical Pocket Watch 3D — ShapoGFX Demos</title>
+<meta name="description" content="Mechanical pocket watch 3D demo running in WebAssembly, built with standard ShapoGFX 3D features only.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="page">
+  <nav class="crumb"><a href="../">ShapoGFX Demos</a> / Mechanical Pocket Watch 3D</nav>
+  <header>
+    <h1>Mechanical Pocket Watch 3D</h1>
+    <p>Hunter-case mechanical pocket watch rendered with standard ShapoGFX 3D features only (no custom shaders, no depth map, no depth output).<br>
+    ShapoGFX の標準 3D 機能のみ（カスタムシェーダ・深度マップ・深度出力なし）で描く、可動ギミック付き懐中時計デモです。</p>
+  </header>
+
+  <div class="viewer-wrap">
+    <canvas id="screen"></canvas>
+    <div class="toolbar">
+      <div class="sizes">
+        <span>Screen:</span>
+        <a class="btn" href="?screen=160x80">160×80</a>
+        <a class="btn" href="?screen=320x240">320×240</a>
+        <a class="btn" href="./">480×480</a>
+        <a class="btn" href="?screen=640x480">640×480</a>
+        <form id="screen-form" class="size-form">
+          <input id="screen-w" type="number" min="64" max="960" value="480" aria-label="Width">
+          <span>×</span>
+          <input id="screen-h" type="number" min="64" max="720" value="480" aria-label="Height">
+          <button class="btn" type="submit">Apply</button>
+        </form>
+      </div>
+      <div id="fps">-- fps</div>
+    </div>
+    <div id="status">Loading...</div>
+  </div>
+
+  <div class="notes">
+    <section class="note-box">
+      <h2>Controls / 操作</h2>
+      <ul>
+        <li><strong>Drag / ドラッグ</strong>: Rotate the camera (zoom is controlled automatically by view presets / ズームはビュー連動)</li>
+        <li><strong>Touch or click canvas / 画面クリック</strong>: Show on-screen controls for 6s (<code>WIND</code> / <code>LID</code> / <code>VIEW</code> / <code>AUTO</code>; shortened to <code>W/L/V/A</code> on narrow screens)</li>
+        <li><strong>Arrow keys / 矢印キー</strong>: Rotate camera</li>
+        <li><strong>Keys <code>Z</code> / <code>X</code> / <code>A</code> / <code>S</code></strong>: <code>WIND</code> (hold) / <code>LID</code> / <code>AUTO</code> / <code>VIEW</code></li>
+        <li><strong>Screen size / 画面サイズ</strong>: Any size from <code>64×64</code> to <code>960×720</code> via preset links, the inputs above, or <code>?screen=WxH</code></li>
+      </ul>
+    </section>
+
+    <section class="note-box">
+      <h2>Hardware Measurements / 実機計測値</h2>
+      <p>Avg FPS from a 60 s unthrottled full 5-view auto-tour (<code>N=11</code> steady-state 5 s log windows; first partial window excluded). Separate 18 s per-frame UART <code>stats</code> runs (first two views, throttled by serial logging) recorded 0 dropped triangles/spans across all 984 / 984 drawn frames.</p>
+      <table class="fps-table">
+        <thead>
+          <tr><th>Board</th><th>Screen</th><th>Avg FPS</th><th>Range</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>M5Stack Core2 (ESP32)</td><td>320×240</td><td>23.3</td><td>20.4–25.9</td></tr>
+          <tr><td>M5Stack CoreS3 (ESP32-S3)</td><td>320×240</td><td>30.1</td><td>28.6–31.9</td></tr>
+          <tr><td>M5Stack CoreP4X (ESP32-P4)</td><td>480×480</td><td>58.8</td><td>48.3–81.4</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="note-box">
+      <h2>Highlights / 見どころ</h2>
+      <ul>
+        <li>Exact gear-train tooth ratios verified by <code>static_assert</code> (barrel 56 → center 8/48 → third 6/45 → fourth 6/48 → escape 8).</li>
+        <li>Swiss lever escapement with 2 Hz balance wheel, hairspring, pallet fork, and 20-tooth escape wheel.</li>
+        <li>Coiling mainspring driven by barrel arbor vs barrel rotation; both ends stay hooked while winding and letting down.</li>
+        <li>Two-tone high-contrast hour/minute hands, sculpted blued-steel small seconds hand, and mirrored <code>ShapoGFX</code> logo engraving inside the lid.</li>
+        <li><code>ARENA3D_BYTES = 80 KiB × 2</code> (Web uses 1 single-threaded render context inside 80 KiB), zero <code>operator new</code> calls during frame rendering (PC bench check).</li>
+      </ul>
+    </section>
+  </div>
+
+  <footer>
+    <a href="https://github.com/ainyan03/shapogfx-demos/tree/main/pocket-watch">Source code</a> ·
+    <a href="https://github.com/shapoco/shapo-gfx">ShapoGFX</a> (MIT License) ·
+    <a href="../THIRD-PARTY-NOTICES.txt">Third-party notices</a>
+  </footer>
+</div>
+<script src="../viewer.js"></script>
+<script>
+  (function () {
+    const form = document.getElementById('screen-form');
+    const wInput = document.getElementById('screen-w');
+    const hInput = document.getElementById('screen-h');
+    const match = /^\s*(\d+)\s*[xX*]\s*(\d+)\s*$/.exec(new URLSearchParams(location.search).get('screen') || '');
+    if (match) {
+      wInput.value = match[1];
+      hInput.value = match[2];
+    }
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const rawW = wInput.valueAsNumber;
+      const rawH = hInput.valueAsNumber;
+      const w = Math.max(64, Math.min(960, Number.isFinite(rawW) ? Math.round(rawW) : 480));
+      const h = Math.max(64, Math.min(720, Number.isFinite(rawH) ? Math.round(rawH) : 480));
+      location.search = `?screen=${w}x${h}`;
+    });
+  })();
+  startDemoViewer({ wasm: 'pocket-watch.wasm', screenQuery: true, pointer: true, keys: true });
+</script>
+</body>
+</html>

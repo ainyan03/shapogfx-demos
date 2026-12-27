@@ -1,0 +1,12 @@
+# Build outputs and logs
+build/
+build.log
+sdkconfig
+sdkconfig.old
+managed_components/
+
+# Generated verification shots
+shots/
+
+# OS files
+.DS_Store
