@@ -1274,8 +1274,9 @@ void testZeroAllocMovement() {
   CHECK(g_allocCount == 0);
 }
 
-// Verify the official ShapoGFX logo is engraved onto the 128x128 medallion
-// surface and horizontally mirrored so it reads left-to-right when open.
+// Verify the "Powered by" caption and official ShapoGFX logo are engraved
+// onto the 128x128 medallion surface and horizontally mirrored so they read
+// left-to-right when open.
 void testMedallionLogo() {
   constexpr int N = 128;
   static uint16_t buf[N * N];
@@ -1289,21 +1290,28 @@ void testMedallionLogo() {
     const float b = (float)(p & 0x1F) * (255.0f / 31.0f);
     return 0.2126f * r + 0.7152f * g + 0.0722f * b;
   };
+  int upperDark = 0;
+  for (int y = 34; y <= 56; y++) {
+    for (int x = 20; x <= 107; x++) {
+      if (lumaAt(x, y) < 90.0f) upperDark++;
+    }
+  }
   int darkTotal = 0, asym = 0, darkLeftBottom = 0, darkRightBottom = 0;
-  for (int y = 42; y <= 68; y++) {
+  for (int y = 58; y <= 82; y++) {
     for (int x = 16; x <= 111; x++) {
       const bool d = lumaAt(x, y) < 90.0f;
       const bool dm = lumaAt(N - 1 - x, y) < 90.0f;
       if (d) darkTotal++;
       if (d != dm) asym++;
-      // Descender of 'p' sits in lower rows of the logo (y=60..66): mirrored
+      // Descender of 'p' sits in lower rows of the logo (y=76..79): mirrored
       // horizontally, 'Shapo' is on the RIGHT half (x >= 64) in texture space.
-      if (d && y >= 61 && y <= 65) {
+      if (d && y >= 76 && y <= 79) {
         if (x < 64) darkLeftBottom++;
         else darkRightBottom++;
       }
     }
   }
+  CHECK(upperDark >= 60);
   CHECK(darkTotal >= 200);
   CHECK(asym > 100);
   CHECK(darkRightBottom > darkLeftBottom);

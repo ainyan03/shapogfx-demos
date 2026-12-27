@@ -14,7 +14,7 @@ A mechanical hunter-case pocket watch demo rendered using **standard ShapoGFX 3D
 - **Visual design / 外観・視認性**:
   - Two-tone high-contrast hour/minute hands (ivory + deep navy sloped facets) and sculpted blued-steel small seconds hand at 6 o'clock.
   - Enlarged inner lid medallion surrounded by a seamless inner dish connecting the 12-edge medallion ring directly to the 24-edge lid rim (zero gap, fewer triangles than a full lathe dish).
-  - Mirrored `ShapoGFX` wordmark engraved inside the lid (derived from `shapo-gfx/docs/image/ogp.png`, packed 4-bit coverage mask rendered via `Graphics2D::fillRect`, format-independent and zero `Pool` overhead) with `18 JEWELS`.
+  - Mirrored `ShapoGFX` wordmark engraved inside the lid (derived from `shapo-gfx/docs/image/ogp.png`, packed 4-bit coverage mask rendered via `Graphics2D::fillRect`, format-independent and zero `Pool` overhead) under `Powered by`.
   - Far-LOD retains winding/barrel teeth, hooks, click screw, stem pinion, and metallic environment maps.
 - **Standard ShapoGFX pipeline & memory / 標準機能・省メモリ設計**:
   - Only three standard surface styles: pre-baked equirectangular environment maps (`TEXTURE | ENV_MAP`), pre-rendered dial/perlage textures (`TEXTURE`), and vertex-color directional lighting.
@@ -24,7 +24,7 @@ A mechanical hunter-case pocket watch demo rendered using **standard ShapoGFX 3D
 
 ## Hardware Measurements / 実機計測値
 
-Measured on M5Stack hardware built with ESP-IDF 5.5.4 and standard 3D configuration (`SHADER=0`, `DEPTH_MAP=0`, `DEPTH_OUTPUT=0`, `TEXTURE=1`) prior to the minor review fixes (click-settle clamp, `cam` validation, and narrow-screen HUD; latest rebuild sizes: Core2 627,616 B, CoreS3 663,936 B, CoreP4X 726,672 B):
+Measured on M5Stack hardware built with ESP-IDF 5.5.4 and standard 3D configuration (`SHADER=0`, `DEPTH_MAP=0`, `DEPTH_OUTPUT=0`, `TEXTURE=1`) prior to the minor review fixes (click-settle clamp, `cam` validation, narrow-screen HUD, and `Powered by` lid engraving; latest rebuild sizes: Core2 627,648 B, CoreS3 663,968 B, CoreP4X 726,672 B):
 
 - **Average FPS**: 60 s unthrottled full 5-view auto-tour (`N=11` steady-state 5 s log windows; the initial partial window is excluded).
 - **Zero-drop check**: Separate 18 s per-frame UART `stats` runs (covering the first two views; throttled to ~half speed by serial logging) recorded `0` dropped triangles and `0` dropped spans across all **984 / 984** drawn frames.

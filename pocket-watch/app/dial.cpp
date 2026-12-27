@@ -225,7 +225,7 @@ void paintMedallion(const g2::Surface &picture) {
   ring(c, r * 0.94f, r * 0.032f, BRIGHT);
   ring(c, r * 0.905f, r * 0.024f, CUT);
   ring(c, r * 0.875f, r * 0.018f, BRIGHT);
-  // The shield that carries the official logo and sub-text
+  // The shield that carries the "Powered by" caption and official logo
   g.fillCircle(c, r * 0.81f, (BRIGHT & 0xFFFFFFu) | 0xC8000000u);
   ring(c, r * 0.82f, r * 0.026f, CUT);
 
@@ -233,7 +233,7 @@ void paintMedallion(const g2::Surface &picture) {
   // horizontal integer fillRect runs; works regardless of GRAY1 build flags).
   // Mirrored horizontally because the open lid flips the dish inside-out.
   const int logoX0 = (n - LOGO_W) / 2;
-  const int logoY0 = (int)std::round(c.y - 0.13f * r - (float)LOGO_H * 0.5f);
+  const int logoY0 = (int)std::round(c.y + 0.11f * r - (float)LOGO_H * 0.5f);
   auto paintLogo = [&](int offX, int offY, g2::Color color, bool skipOpaqueBody) {
     const uint32_t rgb = color & 0xFFFFFFu;
     g.setAntialias(false);
@@ -292,7 +292,7 @@ void paintMedallion(const g2::Surface &picture) {
     put(0, 0, DEEP);
     g.resetTransform();
   };
-  engrave(&g2::ShapoSansP_s12c09a01w02, "18 JEWELS", 0.34f, 0.56f, 0.22f);
+  engrave(&g2::ShapoSansP_s12c09a01w02, "Powered by", -0.24f, 0.547f, 0.172f);
 }
 
 }  // namespace dial
